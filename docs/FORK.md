@@ -19,6 +19,7 @@ macOS can recognize the updated app. Use the team ID from Xcode Accounts for
 git clone -b local-build https://github.com/jsladerman/Hammerspoon2.git
 cd Hammerspoon2
 git remote add upstream https://github.com/Hammerspoon/Hammerspoon2.git
+git fetch upstream tag 1.0.0-beta.5
 security find-identity -v -p codesigning
 export HS2_SIGN_IDENTITY='Apple Development: Your Name (CERTIFICATE_ID)'
 export HS2_DEVELOPMENT_TEAM='TEAMID'
