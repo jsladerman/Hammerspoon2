@@ -64,11 +64,8 @@ import JavaScriptCoreExtras
     /// ```
     @objc func clearConsole()
 
-    /// Check for a newer version of Hammerspoon 2, the same as choosing "Check for Updates…" from its
-    /// menu. If there is one, a window offers to install it. This is useful when Hammerspoon 2 is
-    /// hidden from both the Dock and the menu bar, so that menu can't be reached.
-    /// - Returns: {boolean} true if the check started, false if it couldn't start, e.g. because a
-    ///   check is already in progress
+    /// This source build receives updates through Git and local rebuilds.
+    /// - Returns: {boolean} false because in-app updates are disabled in this build
     /// - Example:
     /// ```js
     /// hs.checkForUpdates()
@@ -273,9 +270,8 @@ import JavaScriptCoreExtras
     // are only ever run once
     private(set) var isShuttingDown = false
 
-    /// The updater `hs.checkForUpdates()` uses. Fetched only when it's called, so creating a
-    /// ModuleRoot (e.g. in tests) doesn't start Sparkle's updater.
-    var updateChecker: () -> UpdateChecking = { AppUpdater.updater }
+    /// The local build has no updater. Tests can inject one to exercise the JS bridge.
+    var updateChecker: () -> UpdateChecking? = { nil }
 
     // The context the modules were first used from, recorded with their wrappers, so shutdown()
     // can drop any pins its modules left behind.
@@ -444,7 +440,10 @@ import JavaScriptCoreExtras
     }
 
     @objc func checkForUpdates() -> Bool {
-        let updater = updateChecker()
+        guard let updater = updateChecker() else {
+            AKWarning("hs.checkForUpdates(): updates are installed by rebuilding from source")
+            return false
+        }
         guard updater.canCheckForUpdates else {
             AKWarning("hs.checkForUpdates(): unable to check for updates right now, a check may already be in progress")
             return false

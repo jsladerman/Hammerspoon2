@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Sparkle
 
 @_documentation(visibility: private)
 class AppDelegate: NSObject, NSApplicationDelegate {
@@ -173,11 +172,6 @@ struct Hammerspoon2App: App {
 
     @State private var settingsManager = SettingsManager.shared
 
-    init() {
-        // Start the updater at launch, not on first use of the menu
-        _ = AppUpdater.controller
-    }
-
     var body: some Scene {
         MenuBarExtra(isInserted: $settingsManager.dockMenuBehaviour.showMenuItem) {
             let managerManager = ManagerManager.shared
@@ -205,10 +199,6 @@ struct Hammerspoon2App: App {
                 NSApplication.shared.activate(ignoringOtherApps: true)
                 JSEngine.shared.eval("hs.docs.show()")
             }
-
-            Divider()
-
-            CheckForUpdatesView(updater: AppUpdater.updater)
 
             Divider()
 
@@ -251,8 +241,6 @@ struct Hammerspoon2App: App {
                 Button("About Hammerspoon 2") {
                     openWindow(id: "about")
                 }
-
-                CheckForUpdatesView(updater: AppUpdater.updater)
             }
 
             CommandGroup(after: .textEditing) {

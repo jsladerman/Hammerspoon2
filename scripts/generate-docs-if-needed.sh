@@ -51,9 +51,9 @@ if ! command -v npm >/dev/null 2>&1; then
 fi
 
 if [ ! -d node_modules ]; then
-    echo "node_modules missing, running npm install..."
-    if ! npm install; then
-        fail_or_use_placeholder "npm install failed (offline, or the npm registry is unreachable);"
+    echo "node_modules missing, running npm ci --ignore-scripts..."
+    if ! npm ci --ignore-scripts; then
+        fail_or_use_placeholder "npm ci --ignore-scripts failed (offline, or the npm registry is unreachable);"
     fi
 fi
 

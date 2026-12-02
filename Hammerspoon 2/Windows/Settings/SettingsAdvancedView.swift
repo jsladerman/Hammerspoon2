@@ -6,33 +6,17 @@
 //
 
 import SwiftUI
-import Sparkle
 
 @_documentation(visibility: private)
 struct SettingsAdvancedView: View {
     @State private var settingsManager = SettingsManager.shared
-    @State private var automaticallyChecksForUpdates: Bool = false
     @ScaledMetric(relativeTo: .body) var iconSize: CGFloat = 12
-
-    init() {
-        self._automaticallyChecksForUpdates = State(initialValue: AppUpdater.updater.automaticallyChecksForUpdates)
-    }
 
     var body: some View {
         HStack {
             Spacer()
             VStack {
                 Grid {
-                    GridRow {
-                        Text("Automatically check for updates:")
-                            .gridColumnAlignment(.trailing)
-                        Toggle("Automatically check for updates", isOn: $automaticallyChecksForUpdates)
-                            .labelsHidden()
-                            .gridColumnAlignment(.leading)
-                            .onChange(of: automaticallyChecksForUpdates) { _, newValue in
-                                AppUpdater.updater.automaticallyChecksForUpdates = newValue
-                            }
-                    }
                     GridRow {
                         Text("Relaunch app on config reload:")
                             .gridColumnAlignment(.trailing)
