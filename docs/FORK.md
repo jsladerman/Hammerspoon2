@@ -4,7 +4,8 @@ The `local-build` branch of `jsladerman/Hammerspoon2` tracks reviewed upstream
 tags. It builds an Apple Development-signed app for local use. The build omits
 Sparkle and the binary SwiftLint build plugin. Swift dependencies use the
 revisions in `Package.resolved`, and the help generator uses `npm ci --ignore-scripts`
-with `package-lock.json`.
+with `package-lock.json`. The build disables coverage instrumentation and
+checks the signed app and helpers for debugger-attachment entitlements.
 
 ## Build and install
 
